@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "case-01",
+    "kind": "credit_note",
+    "id": "CN-88",
+    "invoice_ref": "INV-1038",
+    "receipt_ref": "BANK-766",
+    "currency": "GBP",
+    "credit": "30.00"
+  },
+  {
+    "case_id": "case-03",
+    "kind": "settlement",
+    "id": "P-917",
+    "invoice_ref": "INV-1093",
+    "receipt_ref": "BANK-803",
+    "currency": "GBP",
+    "gross": "2400.00",
+    "fee": "36.00",
+    "net": "2364.00"
+  },
+  {
+    "case_id": "case-04",
+    "kind": "credit_note",
+    "id": "CN-106",
+    "invoice_ref": "INV-1111",
+    "receipt_ref": "BANK-819",
+    "currency": "GBP",
+    "credit": "75.00"
+  },
+  {
+    "case_id": "case-04",
+    "kind": "credit_note",
+    "id": "CN-107",
+    "invoice_ref": "INV-1112",
+    "receipt_ref": "BANK-820",
+    "currency": "GBP",
+    "credit": "75.00"
+  },
+  {
+    "case_id": "case-05",
+    "kind": "remittance",
+    "id": "RA-521",
+    "invoice_ref": "INV-1121",
+    "receipt_ref": "BANK-832",
+    "currency": "GBP",
+    "paid": "900.00",
+    "outstanding": "600.00"
+  },
+  {
+    "case_id": "case-06",
+    "kind": "credit_note",
+    "id": "CN-130",
+    "invoice_ref": "INV-1158",
+    "receipt_ref": "BANK-840",
+    "currency": "GBP",
+    "credit": "30.00"
+  },
+  {
+    "case_id": "case-08",
+    "kind": "credit_note",
+    "id": "CN-155",
+    "invoice_ref": "INV-1220",
+    "receipt_ref": "BANK-895",
+    "currency": "GBP",
+    "credit": "30.00"
+  },
+  {
+    "case_id": "case-08",
+    "kind": "settlement",
+    "id": "P-1002",
+    "invoice_ref": "INV-1220",
+    "receipt_ref": "BANK-895",
+    "currency": "GBP",
+    "gross": "1000.00",
+    "fee": "30.00",
+    "net": "970.00"
+  },
+  {
+    "case_id": "case-10",
+    "kind": "settlement",
+    "id": "P-1081",
+    "invoice_ref": "INV-1281",
+    "receipt_ref": "BANK-934",
+    "currency": "GBP",
+    "gross": "500.00",
+    "fee": "12.00",
+    "net": "490.00"
+  },
+  {
+    "case_id": "case-12",
+    "kind": "remittance",
+    "id": "RA-590",
+    "invoice_ref": "INV-1338",
+    "receipt_ref": "BANK-986",
+    "currency": "GBP",
+    "paid": "120.07",
+    "outstanding": "120.06"
+  },
+  {
+    "case_id": "case-12",
+    "kind": "remittance",
+    "id": "RA-591",
+    "invoice_ref": "INV-1339",
+    "receipt_ref": "BANK-987",
+    "currency": "GBP",
+    "paid": "120.07",
+    "outstanding": "120.06"
+  }
+]

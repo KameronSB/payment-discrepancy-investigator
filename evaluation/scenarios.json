@@ -1,0 +1,154 @@
+[
+  {
+    "scenario": "case-01-initial",
+    "case": "case-01",
+    "follow": null,
+    "status": "unresolved",
+    "source_ids": [
+      "INV-1042",
+      "BANK-771"
+    ],
+    "rationale": "A credit of the same amount belongs to a different invoice."
+  },
+  {
+    "scenario": "case-01-follow",
+    "case": "case-01",
+    "follow": "P-884",
+    "status": "processor_fee",
+    "source_ids": [
+      "INV-1042",
+      "BANK-771",
+      "P-884"
+    ],
+    "rationale": "The newly supplied settlement links this invoice and receipt."
+  },
+  {
+    "scenario": "case-02-initial",
+    "case": "case-02",
+    "follow": null,
+    "status": "matched",
+    "source_ids": [
+      "INV-1060",
+      "BANK-784"
+    ],
+    "rationale": "Only one receipt references the target invoice."
+  },
+  {
+    "scenario": "case-03-initial",
+    "case": "case-03",
+    "follow": null,
+    "status": "processor_fee",
+    "source_ids": [
+      "INV-1093",
+      "BANK-803",
+      "P-917"
+    ],
+    "rationale": "The processor retained its fee from a full gross payment."
+  },
+  {
+    "scenario": "case-04-initial",
+    "case": "case-04",
+    "follow": null,
+    "status": "credit_note",
+    "source_ids": [
+      "INV-1112",
+      "BANK-820",
+      "CN-107"
+    ],
+    "rationale": "Only one applied credit links both target records."
+  },
+  {
+    "scenario": "case-05-initial",
+    "case": "case-05",
+    "follow": null,
+    "status": "partial_payment",
+    "source_ids": [
+      "INV-1121",
+      "BANK-832",
+      "RA-521"
+    ],
+    "rationale": "The remittance explicitly acknowledges the outstanding balance."
+  },
+  {
+    "scenario": "case-06-initial",
+    "case": "case-06",
+    "follow": null,
+    "status": "unresolved",
+    "source_ids": [
+      "INV-1158",
+      "BANK-849"
+    ],
+    "rationale": "The credit has the right invoice and amount but the wrong receipt."
+  },
+  {
+    "scenario": "case-07-initial",
+    "case": "case-07",
+    "follow": null,
+    "status": "unresolved",
+    "source_ids": [
+      "INV-1202",
+      "BANK-873"
+    ],
+    "rationale": "The unexplained overpayment is outside the supported explanations."
+  },
+  {
+    "scenario": "case-08-initial",
+    "case": "case-08",
+    "follow": null,
+    "status": "unresolved",
+    "source_ids": [
+      "INV-1220",
+      "BANK-895",
+      "CN-155",
+      "P-1002"
+    ],
+    "rationale": "Two linked records independently explain the same difference."
+  },
+  {
+    "scenario": "case-09-initial",
+    "case": "case-09",
+    "follow": null,
+    "status": "unresolved",
+    "source_ids": [
+      "INV-1249",
+      "BANK-916"
+    ],
+    "rationale": "Invoice is GBP and receipt is USD."
+  },
+  {
+    "scenario": "case-10-initial",
+    "case": "case-10",
+    "follow": null,
+    "status": "unresolved",
+    "source_ids": [
+      "INV-1281",
+      "BANK-934",
+      "P-1081"
+    ],
+    "rationale": "The settlement has a two-pound arithmetic inconsistency."
+  },
+  {
+    "scenario": "case-11-initial",
+    "case": "case-11",
+    "follow": null,
+    "status": "unresolved",
+    "source_ids": [
+      "INV-1310",
+      "BANK-960",
+      "BANK-961"
+    ],
+    "rationale": "This one-receipt verifier routes split receipts to review."
+  },
+  {
+    "scenario": "case-12-initial",
+    "case": "case-12",
+    "follow": null,
+    "status": "partial_payment",
+    "source_ids": [
+      "INV-1339",
+      "BANK-987",
+      "RA-591"
+    ],
+    "rationale": "Exact penny amounts reconcile against the target remittance."
+  }
+]
