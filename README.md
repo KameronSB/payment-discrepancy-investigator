@@ -33,7 +33,8 @@ the missing settlement.
 | [Single agent](evaluation/runs/single-03.jsonl) | 13/13 | 0 | 38 | 13 | 51 |
 | [Ledger and evidence agents](evaluation/runs/multi-02.jsonl) | 13/13 | 0 | 38 | 21 | 59 |
 
-Both configurations made 38 record opens. The entire eight-decision
+All three configurations opened 38 records. The two-agent run made eight 
+more model calls than the single-agent run, all to finish. The entire eight-decision
 difference came from `finish` actions. A specialist makes a model call
 to finish even when it has no evidence to cite. In the first stage of
 case 01, for example, the evidence agent opens the misleading credit note
@@ -71,6 +72,7 @@ To run the rules baseline and save its predictions:
 
 ```powershell
 uv run python evaluate.py --out results/rules-local.jsonl
+uv run python evaluate.py --score evaluation/runs/rules-01.jsonl
 ```
 
 The evaluator checks the final status and exact source IDs against the
