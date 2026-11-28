@@ -9,16 +9,6 @@ class AgentError(Exception):
     """The agent failed to complete an investigation."""
 
 
-# ACTION_SCHEMA = {
-#     "type": "object",
-#     "additionalProperties": False,
-#     "properties": {
-#         "action": {"type": "string", "enum": ["open", "finish"]},
-#         "ids": {"type": "array", "items": {"type": "string"}},
-#     },
-#     "required": ["action", "ids"],
-# }
-
 def decision_schema(records, opened):
     def one_field(name, value_schema):
         return {
