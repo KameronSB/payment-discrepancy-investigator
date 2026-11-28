@@ -29,6 +29,7 @@ the missing settlement.
 
 | Configuration | Correct outcome and exact source IDs | Execution errors | Record opens | Finish actions | Model decisions |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| [Python rules baseline](evaluation/runs/rules-01.jsonl) | 13/13 | 0 | 38 | 21 | 0 |
 | [Single agent](evaluation/runs/single-03.jsonl) | 13/13 | 0 | 38 | 13 | 51 |
 | [Ledger and evidence agents](evaluation/runs/multi-02.jsonl) | 13/13 | 0 | 38 | 21 | 59 |
 
@@ -56,6 +57,8 @@ At the `analyst>` prompt, enter `/follow P-884` to add the settlement, then
 `/quit` to exit. The offline demo uses the rules backend and requires no API key.
 
 ## Reproduce the evaluation
+
+[Read the worked example and benchmark results on my blog](https://www.kameronbains.com/posts/does-it-take-two-ai-agents-to-explain-a-30-payment-discrepancy).
 
 Rescore the two saved OpenAI runs locally:
 
