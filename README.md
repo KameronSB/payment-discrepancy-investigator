@@ -6,6 +6,16 @@ This Python CLI investigates payment discrepancies using invoices, bank receipts
 
 [Read the worked example and benchmark results on my blog](https://www.kameronbains.com/posts/does-it-take-two-ai-agents-to-explain-a-30-payment-discrepancy).
 
+## Can a customer still owe £30 when the bank balances?
+
+[The second benchmark](benchmark_v2/README.md) includes 60 synthetic cases, ten
+pairs that change one fact and an audit of missing citations. The rules passed
+51/60. They referred nine solvable cases for review. The one-agent and
+two-agent results below are from the original experiment only.
+
+Run `python -m benchmark_v2 --suite pairs` with Python 3.12 for the new offline
+comparison, or follow the steps below to reproduce the original experiment.
+
 ## Worked example
 
 In case 01, the investigator finds invoice `INV-1042`, bank receipt `BANK-771` and a £30 credit note. The amount looks right, but the credit note belongs to invoice `INV-1038`. The case stays `unresolved`.
