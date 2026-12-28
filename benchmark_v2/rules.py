@@ -38,8 +38,22 @@ def parse(text, gross, aliases):
         pieces.append((ref, value))
     if not pieces:
         return unknown
-    if match := REST.search(text):
-        pieces.append((match[1], gross - sum(v for _, v in pieces)))
+    # if match := REST.search(text):
+    #     pieces.append((match[1], gross - sum(v for _, v in pieces)))
+
+    remainders = REST.findall(text)
+
+    if len(remainders) > 1:
+        return unknown
+
+    if remainders:
+        remaining = gross - sum(v for _, v in pieces)
+
+        if remaining < 0:
+            return unknown
+
+        pieces.append((remainders[0], remaining))
+
     # If any unparsed instruction remains, abstain instead of guessing.
     residue = text
     for pattern in (TO, AFTER, RATIO, REST):

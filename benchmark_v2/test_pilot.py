@@ -85,6 +85,24 @@ class EvaluationTests(unittest.TestCase):
             answers.append(assess(packet, select(packet))["due"])
         self.assertEqual(answers, [0, 3000, None])
 
+    def test_invalid_remainders_require_review(self):
+        packet = dict(packets())["02"]
+        note = next(r for r in packet.documents if r["id"] == "A")
+
+        for text in (
+            "£30 to INV-1047. Remainder to INV-1042. Remainder to INV-1047.",
+            "£30 to INV-1047. Remainder to INV-1047. Remainder to INV-1042.",
+            "£1,300 to INV-1042. Remainder to PO-819.",
+        ):
+            with self.subTest(text=text):
+                note["text"] = text
+
+                self.assertEqual(assess(packet, select(packet)), {
+                    "status": "review",
+                    "reason": "unclear_advice",
+                    "due": None
+                })
+
     def test_omitted_contradiction_would_cause_false_resolution(self):
         packet, mapping = sample("34")
         plan = select(packet)
