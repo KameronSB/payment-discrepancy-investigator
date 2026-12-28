@@ -184,3 +184,78 @@ def packets():
         yield number, packet(250000, wires, [report("S", lines, hold)],
                              [*common, advice("H", "Y54", text), *extra],
                              [credit("C", 10000, state=state)])
+
+    yield from month_end()
+
+
+# The two members of each pair differ by exactly one field, even after blinding.
+PAIRS = tuple((str(i), str(i + 1)) for i in range(41, 61, 2))
+
+
+def month_end():
+    """Reconstruct the May balance as it was known at the reporting cut-off."""
+    april = "Clear April first. Put the rest against May."
+    may = "Clear May first. Put the rest against April."
+    both = "This covers the May invoice and what was left of April after the credit."
+
+    def example(text, *, amount=120000, fee=3000, state="applied", credited="INV-1047",
+                recorded="2026-06-04T10:00:00Z", extra=(), others=(), deposits=None, hold=0):
+        lines = [charge("T11", amount, fee), *others]
+        notes = [advice("A", "T11", text), *extra]
+        credits = [credit("C", 3000, invoice=credited, state=state,
+                          effective_date="2026-06-03", recorded_at=recorded)]
+        return packet(90000, deposits or [bank("B", amount - fee)],
+                      [report("S", lines, hold)], notes, credits, periods=True)
+
+    # No priority was given. Clearing both requires an exact match.
+    yield "41", example(both)
+    yield "42", example(both, state="issued")
+
+    # A backdated posting must have been known at the inclusive reporting cut-off.
+    yield "43", example(april, recorded="2026-06-05T16:00:00Z")
+    yield "44", example(april, recorded="2026-06-05T16:00:01Z")
+
+    # Different priorities reconcile the bank but leave different invoices short.
+    yield "45", example(april, amount=110000, fee=2750)
+    yield "46", example(may, amount=110000, fee=2750)
+
+    # A credit on the other invoice cannot be subtracted from May.
+    yield "47", example("All to May.", amount=90000, fee=2250)
+    yield "48", example("All to May.", amount=90000, fee=2250, credited="INV-1042")
+
+    # The second message is either historical or a live contradiction.
+    for number, state in [("49", "superseded"), ("50", "approved")]:
+        yield number, example(april, amount=117000, fee=2925,
+                              extra=[advice("J", "T11", may, state=state)])
+
+    # The first month mentioned is explicitly NOT the priority. A penny matters.
+    yield "51", example("Don't pay May first. Clear the older bill, then the newer one.",
+                        amount=119999)
+    yield "52", example("Don't pay April first. Clear the newer bill, then the older one.",
+                        amount=119999)
+
+    # Document approval authenticates the email. It does not authorise quoted text.
+    quote = "\n\nOn Tuesday, Accounts wrote:\n> " + april
+    yield "53", example("Yes, please go ahead exactly as proposed below." + quote,
+                        amount=100000, fee=2500)
+    yield "54", example("Please hold off on the proposal below. Split to follow." + quote,
+                        amount=100000, fee=2500)
+
+    # Two identical amounts might be one wire imported twice.
+    for number, second in [("55", "FT-120"), ("56", "FT-116")]:
+        yield number, example(may, others=[charge("T12", 80000, 2000, buyer="C89")],
+                              deposits=[bank("B", 90000), bank("E", 90000, second)], hold=15000)
+
+    yield "57", example("No part of this is for May. It's April's final instalment.",
+                        amount=30000, fee=750)
+    yield "58", example("No part of this is for April. It's May's first instalment.",
+                        amount=30000, fee=750)
+
+    # £2,100 movement less £70 fees and a £150 reserve pays out £1,880.
+    others = [charge("T12", 80000, 2000, buyer="C71"),
+              charge("T13", -80000, 500, buyer="C71", against="T12"),
+              charge("T14", 90000, 1500, buyer="C89")]
+    wires = [bank("B", 117000), bank("E", 71000, "FT-120"), bank("F", 117000)]
+    for number, hold in [("59", 15000), ("60", 15001)]:
+        yield number, example("Clear the older invoice first. Apply the rest to the newer one.",
+                              others=others, deposits=wires, hold=hold)
