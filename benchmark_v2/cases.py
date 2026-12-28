@@ -259,3 +259,72 @@ def month_end():
     for number, hold in [("59", 15000), ("60", 15001)]:
         yield number, example("Clear the older invoice first. Apply the rest to the newer one.",
                               others=others, deposits=wires, hold=hold)
+
+# Cases in one group are related and must stay together in comparisons.
+GROUPS = (("allocation", 5), ("reversal", 10), ("lump_sum", 16),
+          ("bank", 22), ("prose", 30), ("combined", 40), ("cutoff", 44),
+          ("priority", 48), ("correspondence", 54), ("mixed", 60))
+
+
+def family(case):
+    return next(name for name, stop in GROUPS if int(case) <= stop)
+
+
+def render(packet, seed, group="allocation"):
+    """Blind row keys, vary business references and shuffle the two lists."""
+    rng = random.Random(f"{group}:{seed}")
+    aliases = {}
+    if group != "allocation" or seed != 0:
+        references = {
+            "INV-": ["1042", "1047"], "PO-": ["819", "812", "817"],
+            "C": ["17", "71", "89"], "P": ["883", "884"], "M": ["4", "8"],
+        }
+        if "periods" in packet.target:
+            references["INV-"].extend(["1039", "1049"])
+            references["PO-"].extend(["813", "818"])
+        for prefix, originals in references.items():
+            replacements = rng.sample(range(1000, 10000), len(originals))
+            for old, new in zip(originals, replacements, strict=True):
+                aliases[prefix + old] = prefix + str(new)
+
+    def rename(field):
+        if isinstance(field, dict):
+            return {k: rename(v) for k, v in field.items()}
+        if isinstance(field, list):
+            return [rename(item) for item in field]
+        if isinstance(field, str):
+            return re.sub(r"\b(?:INV-|PO-|[CMP])[0-9]+\b",
+                          lambda m: aliases.get(m[0], m[0]), field)
+        return field
+
+    rows = packet.ledger + packet.documents
+    keys = rng.sample(range(10000, 100000), len(rows))
+    mapping = {r["id"]: f"R{k}" for r, k in zip(rows, keys, strict=True)}
+    if len(rows) != len(mapping):
+        raise ValueError("Repeated record ID")
+
+    def shuffle(group):
+        result = [dict(rename(row), id=mapping[row["id"]]) for row in group]
+        rng.shuffle(result)
+        return result
+
+    return Packet(rename(packet.target), shuffle(packet.ledger), shuffle(packet.documents)), mapping
+
+
+def main():
+    """Print the identical blinded input that the runner gives a system."""
+    import argparse
+    import json
+    from dataclasses import asdict
+
+    cases = dict(packets())
+    cli = argparse.ArgumentParser(description=main.__doc__)
+    cli.add_argument("--case", choices=cases, required=True)
+    cli.add_argument("--seed", type=int, default=0)
+    args = cli.parse_args()
+    data, _ = render(cases[args.case], args.seed, family(args.case))
+    print(json.dumps(asdict(data), indent=2))
+
+
+if __name__ == "__main__":
+    main()
