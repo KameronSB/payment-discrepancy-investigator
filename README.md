@@ -6,23 +6,31 @@ This Python CLI investigates payment discrepancies using invoices, bank receipts
 
 [Read the worked example and benchmark results on my blog](https://www.kameronbains.com/posts/does-it-take-two-ai-agents-to-explain-a-30-payment-discrepancy).
 
-## Can a customer still owe £30 when the bank balances?
+## V2 results on 60 synthetic cases
 
-[The second benchmark](benchmark_v2/README.md) includes 60 synthetic cases, ten
-pairs that change one fact and an audit of missing citations. The rules passed
-51/60. They referred nine solvable cases for review. The one-agent and
-two-agent results below are from the original experiment only.
+[The second benchmark](benchmark_v2/README.md) tests evidence selection and
+allocation as well as the final balance. Ten pairs change one fact each.
+In one saved run with `gpt-6-luna`, the single agent recovered eight rules
+failures and lost eight other cases. Two agents recovered seven and lost eight.
+Both designs reduced unnecessary reviews but each resolved a case that
+required review. The single agent also returned one wrong balance.
 
-Run `python -m benchmark_v2 --suite pairs` with Python 3.12 for the new offline
-comparison, or follow the steps below to reproduce the original experiment.
+| System | Strict accuracy | Correct resolutions /41 | Unnecessary reviews | False resolutions /19 | Wrong balances | Both correct /10 pairs | Median / p95 ms | API requests | Input / output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rules | 51/60 (85%) | 32 | 9 | 0 | 0 | 7 | 0.081 / 0.125 | 0 | 0 / 0 |
+| One agent | 51/60 (85%) | 35 | 4 | 1 | 1 | 6 | 2,337.648 / 3,338.436 | 60 | 111,810 / 21,034 |
+| Two agents | 50/60 (83.33%) | 34 | 6 | 1 | 0 | 6 | 3,037.762 / 4,590.946 | 120 | 131,225 / 22,860 |
 
-## Worked example
+[Replay the results offline](benchmark_v2/README.md#reproduce-the-results).
+Latency is per case. These examples were visible during development.
+
+## V1 worked example
 
 In case 01, the investigator finds invoice `INV-1042`, bank receipt `BANK-771` and a £30 credit note. The amount looks right, but the credit note belongs to invoice `INV-1038`. The case stays `unresolved`.
 
 At the analyst prompt, entering `/follow P-884` introduces a settlement PDF. It links the invoice and receipt and shows a gross payment of £1,200, a £30 processing fee and a net receipt of £1,170. The customer paid in full. The assessment changes to `processor_fee` and cites `P-884.pdf#page=1`. In multi-agent mode, only the evidence agent runs again.
 
-## Python rules vs one agent vs two specialists
+## V1 Python rules vs one agent vs two specialists
 
 I evaluated all three configurations on 12 synthetic cases. There are 13 scored stages because case 01 is assessed before and after the analyst supplies the settlement. Both OpenAI configurations used `gpt-6-luna` with the same total decision budget.
 

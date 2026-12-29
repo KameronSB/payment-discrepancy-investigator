@@ -20,6 +20,7 @@ Run from the repository root with Python 3.12. The rules, paired examples,
 omission experiment and rescoring use only the standard library.
 
 ```powershell
+uv run --locked --offline python -m benchmark_v2 --score benchmark_v2/runs/full-01.jsonl
 python -m benchmark_v2.cases --case 43
 python -m benchmark_v2.cases --case 44
 python -m benchmark_v2 --suite pairs
@@ -57,10 +58,32 @@ answer can hide a selection error. The second benchmark scores both steps.
 The original [snapshot](https://github.com/KameronSB/payment-discrepancy-investigator/tree/8fc17c5631dca1fbe1f202b133dc6206ae9654b5),
 fixtures, CLI, saved predictions and verifier remain available.
 
+## V2 full comparison
+
+The [saved run](runs/full-01.jsonl) at `bf9fafd` contains one repetition of
+seed 0 with `gpt-6-luna` and a 4,096-token output cap per model design per
+case. The first replay command regenerates the [summary](runs/full-01.json)
+with locked dependencies installed. Smoke tests are excluded.
+
+| System | Strict accuracy | Correct resolutions /41 | Unnecessary reviews | False resolutions /19 | Wrong balances | Both correct /10 pairs | Median / p95 ms | API requests | Input / output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rules | 51/60 (85%) | 32 | 9 | 0 | 0 | 7 | 0.081 / 0.125 | 0 | 0 / 0 |
+| One agent | 51/60 (85%) | 35 | 4 | 1 | 1 | 6 | 2,337.648 / 3,338.436 | 60 | 111,810 / 21,034 |
+| Two agents | 50/60 (83.33%) | 34 | 6 | 1 | 0 | 6 | 3,037.762 / 4,590.946 | 120 | 131,225 / 22,860 |
+
+Latency covers selection and verification per case. All 180 API requests
+reported usage and no prediction raised an execution error. Exact citation
+sets scored 60, 55 and 53 out of 60 respectively. Two required reviews per
+agent design failed strict scoring despite remaining reviews.
+
+Against the nine rules failures, one agent recovered eight and regressed on
+eight other cases. Two agents recovered seven and regressed on eight. The
+extra specialist did not improve paired accuracy in this run.
+
 ## Rules baseline
 
 [Replayable predictions](runs/rules-01.jsonl) cover one pass at seed 0.
-No live model results are included for this benchmark.
+The breakdown below uses the same cases as the full comparison.
 
 | Measure | First 40 cases | 20 paired cases | All cases |
 | --- | ---: | ---: | ---: |

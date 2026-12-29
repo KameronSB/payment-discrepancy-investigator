@@ -1,0 +1,234 @@
+{
+  "rules": {
+    "attempts": 60,
+    "raw_exact": 60,
+    "shares_exact": 51,
+    "outcome_exact": 51,
+    "strict": 51,
+    "errors": 0,
+    "review_expected": 19,
+    "false_resolutions": 0,
+    "unnecessary_reviews": 9,
+    "wrong_balances": 0,
+    "correct_resolutions": 32,
+    "pair_trials": 10,
+    "both_correct": 7,
+    "distinct_cases": 60,
+    "passed_every_time": 51,
+    "failed_cases": [
+      "23",
+      "25",
+      "26",
+      "36",
+      "51",
+      "52",
+      "53",
+      "57",
+      "58"
+    ],
+    "changed_outcomes": [],
+    "strict_by_group": {
+      "allocation": [
+        5,
+        5
+      ],
+      "bank": [
+        6,
+        6
+      ],
+      "combined": [
+        9,
+        10
+      ],
+      "correspondence": [
+        3,
+        6
+      ],
+      "cutoff": [
+        4,
+        4
+      ],
+      "lump_sum": [
+        6,
+        6
+      ],
+      "mixed": [
+        4,
+        6
+      ],
+      "priority": [
+        4,
+        4
+      ],
+      "prose": [
+        5,
+        8
+      ],
+      "reversal": [
+        5,
+        5
+      ]
+    },
+    "median_ms": 0.081,
+    "p95_ms": 0.125,
+    "model_requests": 0,
+    "requests_without_usage": 0,
+    "input_tokens_reported": 0,
+    "output_tokens_reported": 0
+  },
+  "single": {
+    "attempts": 60,
+    "raw_exact": 55,
+    "shares_exact": 56,
+    "outcome_exact": 53,
+    "strict": 51,
+    "errors": 0,
+    "review_expected": 19,
+    "false_resolutions": 1,
+    "unnecessary_reviews": 4,
+    "wrong_balances": 1,
+    "correct_resolutions": 35,
+    "pair_trials": 10,
+    "both_correct": 6,
+    "distinct_cases": 60,
+    "passed_every_time": 51,
+    "failed_cases": [
+      "13",
+      "14",
+      "21",
+      "33",
+      "41",
+      "42",
+      "45",
+      "54",
+      "58"
+    ],
+    "changed_outcomes": [],
+    "strict_by_group": {
+      "allocation": [
+        5,
+        5
+      ],
+      "bank": [
+        5,
+        6
+      ],
+      "combined": [
+        9,
+        10
+      ],
+      "correspondence": [
+        5,
+        6
+      ],
+      "cutoff": [
+        2,
+        4
+      ],
+      "lump_sum": [
+        4,
+        6
+      ],
+      "mixed": [
+        5,
+        6
+      ],
+      "priority": [
+        3,
+        4
+      ],
+      "prose": [
+        8,
+        8
+      ],
+      "reversal": [
+        5,
+        5
+      ]
+    },
+    "median_ms": 2337.648,
+    "p95_ms": 3338.436,
+    "model_requests": 60,
+    "requests_without_usage": 0,
+    "input_tokens_reported": 111810,
+    "output_tokens_reported": 21034
+  },
+  "multi": {
+    "attempts": 60,
+    "raw_exact": 53,
+    "shares_exact": 56,
+    "outcome_exact": 52,
+    "strict": 50,
+    "errors": 0,
+    "review_expected": 19,
+    "false_resolutions": 1,
+    "unnecessary_reviews": 6,
+    "wrong_balances": 0,
+    "correct_resolutions": 34,
+    "pair_trials": 10,
+    "both_correct": 6,
+    "distinct_cases": 60,
+    "passed_every_time": 50,
+    "failed_cases": [
+      "15",
+      "21",
+      "26",
+      "33",
+      "41",
+      "42",
+      "49",
+      "53",
+      "54",
+      "55"
+    ],
+    "changed_outcomes": [],
+    "strict_by_group": {
+      "allocation": [
+        5,
+        5
+      ],
+      "bank": [
+        5,
+        6
+      ],
+      "combined": [
+        9,
+        10
+      ],
+      "correspondence": [
+        3,
+        6
+      ],
+      "cutoff": [
+        2,
+        4
+      ],
+      "lump_sum": [
+        5,
+        6
+      ],
+      "mixed": [
+        5,
+        6
+      ],
+      "priority": [
+        4,
+        4
+      ],
+      "prose": [
+        7,
+        8
+      ],
+      "reversal": [
+        5,
+        5
+      ]
+    },
+    "median_ms": 3037.762,
+    "p95_ms": 4590.946,
+    "model_requests": 120,
+    "requests_without_usage": 0,
+    "input_tokens_reported": 131225,
+    "output_tokens_reported": 22860
+  }
+}
