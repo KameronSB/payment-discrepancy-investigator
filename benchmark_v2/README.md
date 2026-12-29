@@ -70,15 +70,53 @@ with locked dependencies installed. Smoke tests are excluded.
 | Rules | 51/60 (85%) | 32 | 9 | 0 | 0 | 7 | 0.081 / 0.125 | 0 | 0 / 0 |
 | One agent | 51/60 (85%) | 35 | 4 | 1 | 1 | 6 | 2,337.648 / 3,338.436 | 60 | 111,810 / 21,034 |
 | Two agents | 50/60 (83.33%) | 34 | 6 | 1 | 0 | 6 | 3,037.762 / 4,590.946 | 120 | 131,225 / 22,860 |
+| Rules + one agent (simulation) | 58/60 (96.67%) | 40 | 1 | 0 | 0 | 8 | 0.088 / 2,537.842 | 13 | 24,216 / 4,260 |
+| Rules + two agents (simulation) | 57/60 (95%) | 39 | 2 | 0 | 0 | 9 | 0.088 / 3,506.470 | 26 | 28,506 / 4,984 |
 
-Latency covers selection and verification per case. All 180 API requests
-reported usage and no prediction raised an execution error. Exact citation
+For the first three rows, measured latency covers selection and verification
+per case. All 180 API requests reported usage and no prediction raised an
+execution error. Exact citation
 sets scored 60, 55 and 53 out of 60 respectively. Two required reviews per
 agent design failed strict scoring despite remaining reviews.
 
 Against the nine rules failures, one agent recovered eight and regressed on
 eight other cases. Two agents recovered seven and regressed on eight. The
 extra specialist did not improve paired accuracy in this run.
+
+See the [case-by-case analysis](FAILURE_ANALYSIS.md) for omissions, incorrect
+interpretations and the three financial errors.
+
+## Retrospective simulations
+
+With locked dependencies installed, run from the repository root. This reads
+the full comparison and prints JSON without contacting a model.
+
+```powershell
+uv run --locked --offline python -m benchmark_v2.hybrid benchmark_v2/runs/full-01.jsonl
+uv run --locked --offline python -m unittest discover -v
+```
+
+[The simulation](hybrid.py) replaces the whole plan only for a rules result
+of `unclear_advice`, matching case, seed and repetition before grading.
+All 47 other decisions stay intact, including 33 and 42. The scorer replays
+the plans and checks the complete prediction grid. The 13 routed cases
+include four correct rules reviews (16, 28, 39 and 54).
+
+| Fallback | Recovered rules failures | Strict regressions | Still unnecessary reviews |
+| --- | --- | --- | --- |
+| One agent | 23, 25, 26, 36, 51, 52, 53, 57 | 54 | 58 |
+| Two agents | 23, 25, 36, 51, 52, 57, 58 | 54 | 26, 53 |
+
+Both still referred 54 but omitted an applied credit, changing the reason.
+One agent passed more cases overall. Two agents passed more complete pairs
+because 26 is unpaired and 53 belongs to the already failing 53–54 pair.
+
+Projected requests and tokens sum only the routed call logs. Estimated
+latency adds saved rules time to saved model time on routed cases and uses
+rules time elsewhere before computing percentiles. Most cases skip the
+model, hence the low median. No hybrid end-to-end timing was measured.
+Routing was evaluated on the same examples that motivated it. Zero observed
+financial errors here does not establish safety on unseen cases.
 
 ## Rules baseline
 

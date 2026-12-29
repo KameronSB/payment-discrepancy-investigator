@@ -20,9 +20,15 @@ required review. The single agent also returned one wrong balance.
 | Rules | 51/60 (85%) | 32 | 9 | 0 | 0 | 7 | 0.081 / 0.125 | 0 | 0 / 0 |
 | One agent | 51/60 (85%) | 35 | 4 | 1 | 1 | 6 | 2,337.648 / 3,338.436 | 60 | 111,810 / 21,034 |
 | Two agents | 50/60 (83.33%) | 34 | 6 | 1 | 0 | 6 | 3,037.762 / 4,590.946 | 120 | 131,225 / 22,860 |
+| Rules + one agent (simulation) | 58/60 (96.67%) | 40 | 1 | 0 | 0 | 8 | 0.088 / 2,537.842 | 13 | 24,216 / 4,260 |
+| Rules + two agents (simulation) | 57/60 (95%) | 39 | 2 | 0 | 0 | 9 | 0.088 / 3,506.470 | 26 | 28,506 / 4,984 |
 
 [Replay the results offline](benchmark_v2/README.md#reproduce-the-results).
-Latency is per case. These examples were visible during development.
+The retrospective simulations reuse saved predictions only when the rules
+return `unclear_advice`. Their requests and tokens represent projected usage,
+and their per-case latencies are estimates. The first three rows were measured.
+These examples were visible during development. See the
+[failure analysis](benchmark_v2/FAILURE_ANALYSIS.md) for the financial errors.
 
 ## V1 worked example
 
